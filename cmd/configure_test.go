@@ -372,6 +372,24 @@ func TestConfigureDefaultWorkspaceWithoutClobbering(t *testing.T) {
 	}
 }
 
+func TestConfigureWorkspaceUnderRegularFile(t *testing.T) {
+	parent := filepath.Join(t.TempDir(), "file")
+	if err := os.WriteFile(parent, nil, 0600); err != nil {
+		t.Fatal(err)
+	}
+	workspace := filepath.Join(parent, "exercises")
+	flags := pflag.NewFlagSet("fake", pflag.PanicOnError)
+	setupConfigureFlags(flags)
+	if err := flags.Parse([]string{"--workspace", workspace, "--token", "abc", "--no-verify"}); err != nil {
+		t.Fatal(err)
+	}
+	cfg := config.Config{UserViperConfig: viper.New(), Persister: config.InMemoryPersister{}}
+	var pathErr *os.PathError
+	if assert.ErrorAs(t, runConfigure(cfg, flags), &pathErr) {
+		assert.Equal(t, workspace, pathErr.Path)
+	}
+}
+
 func TestConfigureExplicitWorkspaceWithoutClobberingNonDirectory(t *testing.T) {
 	co := newCapturedOutput()
 	co.override()

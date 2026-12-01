@@ -144,7 +144,11 @@ func runConfigure(configuration config.Config, flags *pflag.FlagSet) error {
 
 	if workspace != "" {
 		// If there is a non-directory here, then we cannot proceed.
-		if info, err := os.Lstat(workspace); !os.IsNotExist(err) && !info.IsDir() {
+		info, err := os.Lstat(workspace)
+		if err != nil && !os.IsNotExist(err) {
+			return err
+		}
+		if err == nil && !info.IsDir() {
 			msg := `
 
     There is already something at the workspace location you are configuring:
