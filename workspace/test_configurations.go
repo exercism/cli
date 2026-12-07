@@ -274,6 +274,9 @@ var TestConfigurations = map[string]TestConfiguration{
 	"rust": {
 		Command: "cargo test --",
 	},
+	"sather": {
+		Command: "podman run --rm --network none -v .:/solution:ro,Z --entrypoint /opt/test-runner/bin/run-local docker.io/exercism/sather-test-runner",
+	},
 	"scala": {
 		Command: "sbt test",
 	},
