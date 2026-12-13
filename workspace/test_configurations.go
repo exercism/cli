@@ -127,6 +127,9 @@ var TestConfigurations = map[string]TestConfiguration{
 	"dart": {
 		Command: "dart test",
 	},
+	"dyalog-apl": {
+		Command: "dyalogscript runtests.apls",
+	},
 	// delphi: tests are run via IDE
 	"elixir": {
 		Command: "mix test",
